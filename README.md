@@ -1,15 +1,17 @@
 # Bitty
 
-Bitty is a small macOS terminal with tabs, split panes, and configurable themes.
-Each pane runs its own shell and keeps it alive when you switch tabs.
+Bitty is a small native macOS terminal. It has multiple windows, tabs, split
+panes, scrollback search, and themes from Ghostty's theme catalog. Each pane
+runs its own shell, and the shell keeps running while its tab is in the
+background.
 
-Bitty is a rewrite of [justty](https://github.com/0x96f/justty) in Go using MyGo.
-Bitty adds a few features and improvements.
-
-- Split a tab into side-by-side or stacked terminal panes.
-- Drag tabs to reorder them.
-- Play optional sounds for terminal notifications and zsh command results.
-- Get a warning before closing sessions with background or stopped jobs.
+- Multiple windows, each with its own tabs in the title bar or a left sidebar.
+- Side-by-side and stacked split panes that you can resize from the keyboard or by dragging dividers.
+- Search across a pane's screen and scrollback.
+- Shell integration for zsh, bash, and fish for tab titles, working directories, and command results.
+- Confirmation prompts before closing panes, tabs, or windows with running or stopped jobs.
+- Optional alert sounds and macOS notification banners.
+- YAML files for settings and keyboard shortcuts, reloaded with one command, plus a `bitty` CLI to inspect and edit them.
 
 This repository hosts Bitty releases only.
 
@@ -35,20 +37,48 @@ brew install --cask 0x96f/forge/bitty
 ### First launch
 
 Bitty releases use a self-signed certificate. The Homebrew cask clears
-quarantine on the installed app bundle. For a manual ZIP install, macOS may
-block the first launch. If you trust your download, try opening Bitty once, then go to
+quarantine on the installed app. For a manual ZIP install, macOS may block the
+first launch. If you trust your download, open Bitty once, then go to
 **System Settings → Privacy & Security** and choose **Open Anyway** for Bitty.
 Follow the confirmation prompts. [Apple Support](https://support.apple.com/en-us/102445)
 
-Bitty opens a terminal and creates or migrates
-`~/.config/bitty/settings.yaml` when needed. Press `⌘T` for a new tab or
-`⌘D` to split the current pane.
+On first launch, Bitty creates `~/.config/bitty/settings.yaml` and
+`~/.config/bitty/keybindings.yaml` if they are missing. `settings.yaml` starts
+with every setting at its default, and `keybindings.yaml` lists every command
+commented out. Bitty never overwrites a file that exists.
+
+Press `⌘T` for a new tab, `⌘D` to split right, `⌘⇧D` to split below, or `⌘F`
+to search the scrollback. Press `⌘,` to open `settings.yaml`, or use the gear
+menu in the header to open either config file, **Show Shortcuts**, or
+**Show Settings Reference**. After editing either file, press `⌘⇧,` to run
+**Reload Config**.
+
+### Command-line tool
+
+Bitty appends `bitty` to `PATH` inside every shell it starts, so a `bitty` you
+installed yourself wins. To use `bitty` from other terminals or scripts,
+symlink the app binary into a folder on your `PATH`:
+
+```sh
+ln -s /Applications/Bitty.app/Contents/MacOS/Bitty /usr/local/bin/bitty
+```
+
+Run `bitty +help` to see all commands, or use `bitty +theme`, `bitty +settings`,
+and `bitty +keys` to inspect and edit your config from the terminal. CLI edits
+preserve comments and formatting. Press `⌘⇧,` to run **Reload Config** and
+apply them to open windows.
 
 ### Update or uninstall
 
-For a ZIP install, quit Bitty and replace the app in Applications with the
-new version. To uninstall, move the app to Trash. If you installed with
-Homebrew, use the corresponding command.
+For a ZIP install, quit Bitty and replace `Bitty.app` in Applications with the
+new version. Your config stays in `~/.config/bitty`. Older settings files load
+without changes, missing settings use their defaults, and Bitty creates
+`keybindings.yaml` on the first launch after upgrading.
+
+To uninstall, quit Bitty and move `Bitty.app` to Trash. Delete
+`~/.config/bitty` if you also want to remove your settings and keybindings.
+
+If you installed with Homebrew, use the cask commands:
 
 ```sh
 brew upgrade --cask 0x96f/forge/bitty
