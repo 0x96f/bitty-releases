@@ -5,6 +5,8 @@ panes, scrollback search, and themes from Ghostty's theme catalog. Each pane
 runs its own shell, and the shell keeps running while its tab is in the
 background.
 
+![screenshot](screenshot.png)
+
 - Multiple windows, each with its own tabs in the title bar or a left sidebar.
 - Side-by-side and stacked split panes that you can resize from the keyboard or by dragging dividers.
 - Search across a pane's screen and scrollback.
